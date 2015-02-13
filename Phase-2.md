@@ -23,46 +23,46 @@ b. Explain in detail how you will use the State pattern to change the behavior o
 
 We will use the State Pattern for the more complex controllers such as the MapController and DomesticTradeController. We will create an abstract State class that will contain necessary methods with a default implementation, and we will have states that inherit from this class that will override the default implementations depending on the allowable actions for each game state. Each controller will have a reference to the State object, and when the game’s state changes, the controller will update its State object to reflect the change. Though we haven’t decided the best method of doing this, we will also broadcast the change in states so that all controllers will sync their state to the current state.
 Our MapController will use states to determine which view to show (normal view or edit view), which object is being moved/placed, and if an action can be performed. Following is a list of states and actions that can be performed in each state:
-Login
-Views: This state will hide both views of the map
-Action(s): This state will not allow any action to be completed on the map
-Follow-up state: (Successful Login) Join Game or (Failed Login) Login
-Join Game
-Views: This state will hide both views of the map
-Action(s): This state will not allow any action to be completed on the map
-Follow-up state: (Create Game button pressed) Create Game, (Not currently user’s turn) Waiting, (Game has not yet been set up) Setup, or (current user’s turn) Roll
-Create Game
-Views: This state will hide both views of the map
-Action(s): This state will create the layout for the map
-Follow-up state: Waiting
-Waiting
-Views: This state will show the normal view of the map
-Action(s): This state will not allow any action to be completed on the map
-Follow-up state: (No player has cards, and every player has less than 2 roads and settlements each) Setup, or Roll
-Setup
-Views: This state will show the edit map view
-Action(s): This state will allow a user to place one road and one settlement for free.
-Follow-up state: Waiting
-Roll
-Views: This state will show the regular map view (as well as the rolling dialog)
-Action(s): This state will not allow user to interact with the map
-Follow-up state: (User rolled a 7 or used a Soldier card) Move Robber, (User clicks on enabled road icon) Build Road,  (User clicks on enabled settlement icon) Build Settlement, or (User clicks on enabled city icon) Build City.
-Move Robber
-Views: This state will show the edit map view
-Action(s): Player may move mouse over map hexes. When mouse enters a hex, there will be a ghost image that lets the user know whether or not a robber may be placed. User can click on allowed hexes and the game will then prompt user to select a victim. The view will then switch to the normal map view.
-Follow-up state: (Player uses a Soldier card) Move Robber, (User clicks on enabled road icon, or RoadBuilding Card is played) Build Road,  (User clicks on enabled settlement icon) Build Settlement, (User clicks on enabled city icon) Build City, or (Player finishes turn) Waiting.
-Build Road
-Views: This state will show the edit map view
-Action(s): Player may move mouse over map hexes. Map will determine nearest edge and whether a road can be placed or not. If a road can be placed, and a user clicks, a road will be built from the user’s supply of roads. The view will then switch to the normal map view.
-Follow-up state: (Player uses a Soldier card) Move Robber, (User clicks on enabled road icon, or RoadBuilding Card is played) Build Road,  (User clicks on enabled settlement icon) Build Settlement, (User clicks on enabled city icon) Build City, or (Player finishes turn) Waiting.
-Build Settlement
-Views: This state will show the edit map view
-Action(s): Player may move mouse over map hexes. Map will determine nearest vertex and whether a settlement can be placed or not. If a settlement can be placed, and a user clicks, a settlement will be built from the user’s supply of settlements. The view will then switch to the normal map view.
-Follow-up state: (Player uses a Soldier card) Move Robber, (User clicks on enabled road icon, or RoadBuilding Card is played) Build Road,  (User clicks on enabled settlement icon) Build Settlement, (User clicks on enabled city icon) Build City, or (Player finishes turn) Waiting.
-Build City
-Views: This state will show the edit map view
-Action(s): Player may move mouse over map hexes. Map will determine nearest vertex and whether a city can be placed or not. If a city can be placed, and a user clicks, a city will be built from the user’s supply of cities. The view will then switch to the normal map view.
-Follow-up state: (Player uses a Soldier card) Move Robber, (User clicks on enabled road icon, or RoadBuilding Card is played) Build Road,  (User clicks on enabled settlement icon) Build Settlement, (User clicks on enabled city icon) Build City, or (Player finishes turn) Waiting.
+* Login
+* Views: This state will hide both views of the map
+* Action(s): This state will not allow any action to be completed on the map
+* Follow-up state: (Successful Login) Join Game or (Failed Login) Login
+* Join Game
+* Views: This state will hide both views of the map
+* Action(s): This state will not allow any action to be completed on the map
+* Follow-up state: (Create Game button pressed) Create Game, (Not currently user’s turn) Waiting, (Game has not yet been set up) Setup, or (current user’s turn) Roll
+* Create Game
+* Views: This state will hide both views of the map
+* Action(s): This state will create the layout for the map
+* Follow-up state: Waiting
+* Waiting
+* Views: This state will show the normal view of the map
+* Action(s): This state will not allow any action to be completed on the map
+* Follow-up state: (No player has cards, and every player has less than 2 roads and settlements each) Setup, or Roll
+* Setup
+* Views: This state will show the edit map view
+* Action(s): This state will allow a user to place one road and one settlement for free.
+* Follow-up state: Waiting
+* Roll
+* Views: This state will show the regular map view (as well as the rolling dialog)
+* Action(s): This state will not allow user to interact with the map
+* Follow-up state: (User rolled a 7 or used a Soldier card) Move Robber, (User clicks on enabled road icon) Build Road,  (User clicks on enabled settlement icon) Build Settlement, or (User clicks on enabled city icon) Build City.
+* Move Robber
+* Views: This state will show the edit map view
+* Action(s): Player may move mouse over map hexes. When mouse enters a hex, there will be a ghost image that lets the user know whether or not a robber may be placed. User can click on allowed hexes and the game will then prompt user to select a victim. The view will then switch to the normal map view.
+* Follow-up state: (Player uses a Soldier card) Move Robber, (User clicks on enabled road icon, or RoadBuilding Card is played) Build Road,  (User clicks on enabled settlement icon) Build Settlement, (User clicks on enabled city icon) Build City, or (Player finishes turn) Waiting.
+* Build Road
+* Views: This state will show the edit map view
+* Action(s): Player may move mouse over map hexes. Map will determine nearest edge and whether a road can be placed or not. If a road can be placed, and a user clicks, a road will be built from the user’s supply of roads. The view will then switch to the normal map view.
+* Follow-up state: (Player uses a Soldier card) Move Robber, (User clicks on enabled road icon, or RoadBuilding Card is played) Build Road,  (User clicks on enabled settlement icon) Build Settlement, (User clicks on enabled city icon) Build City, or (Player finishes turn) Waiting.
+* Build Settlement
+* Views: This state will show the edit map view
+* Action(s): Player may move mouse over map hexes. Map will determine nearest vertex and whether a settlement can be placed or not. If a settlement can be placed, and a user clicks, a settlement will be built from the user’s supply of settlements. The view will then switch to the normal map view.
+* Follow-up state: (Player uses a Soldier card) Move Robber, (User clicks on enabled road icon, or RoadBuilding Card is played) Build Road,  (User clicks on enabled settlement icon) Build Settlement, (User clicks on enabled city icon) Build City, or (Player finishes turn) Waiting.
+* Build City
+* Views: This state will show the edit map view
+* Action(s): Player may move mouse over map hexes. Map will determine nearest vertex and whether a city can be placed or not. If a city can be placed, and a user clicks, a city will be built from the user’s supply of cities. The view will then switch to the normal map view.
+* Follow-up state: (Player uses a Soldier card) Move Robber, (User clicks on enabled road icon, or RoadBuilding Card is played) Build Road,  (User clicks on enabled settlement icon) Build Settlement, (User clicks on enabled city icon) Build City, or (Player finishes turn) Waiting.
 
 2. Create the following two UML sequence diagrams: 
 a. Create a sequence diagram that shows in detail how the Server Poller will periodically update the client Model. Be sure to show how the GUI gets updated to reflect the new state of the Model.
